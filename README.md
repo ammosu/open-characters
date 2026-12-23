@@ -7,6 +7,7 @@ Free, rigged and dressed 3D characters. More will be added over time. Each comes
 | 角色 Character | 預覽 Preview | 下載 Download |
 |---|---|---|
 | [不修邊幅的工程師 Unkempt engineer](characters/engineer/) | <img src="characters/engineer/preview.jpg" width="420"> | [engineer-v1.0](../../releases/tag/engineer-v1.0) |
+| [短髮女大學生 Short-haired student](characters/student/) | <img src="characters/student/preview.jpg" width="420"> | [student-v1.0](../../releases/tag/student-v1.0) |
 
 模型檔案較大，放在 [Releases](../../releases)，每個角色各自有版本號。
 Model files are large, so they live in Releases; every character has its own version tag.
