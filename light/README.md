@@ -2,10 +2,10 @@
 
 ![all](all.jpg)
 
-給 3D 場景用的 15 個角色，GLB 格式，每個都有三種精細度和同樣的 16 種動作。
-Fifteen characters for 3D scenes, as GLB. Each has three levels of detail and the same 16 motions.
+給 3D 場景用的 8 個人物、15 套造型，GLB 格式，每套都有三種精細度和同樣的 16 種動作。
+Eight people in fifteen looks for 3D scenes, as GLB. The student has six outfits and the engineer three, so those share a face. Each look has three levels of detail and the same 16 motions.
 
-**下載 Download:** [light-v1.0](../../../releases/tag/light-v1.0)。每個角色一個 zip One zip per character.
+**下載 Download:** [light-v1.0](../../../releases/tag/light-v1.0)。每套造型一個 zip One zip per look.
 
 ## 角色 Characters
 
