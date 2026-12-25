@@ -4,6 +4,17 @@
 
 Free, rigged and dressed 3D characters. More will be added over time. Each comes as a Blender file and as GLB.
 
+## 場景用輕量版 Light versions for scenes
+
+[<img src="light/all.jpg" width="620">](light/)
+
+15 個角色，每個有三種精細度和 16 種動作（走路、小跑、坐下、說話等），可直接放進 Godot 或 three.js。
+Fifteen characters with three levels of detail and 16 motions each, ready for Godot or three.js.
+
+[說明 Details](light/) · [下載 Download light-v1.0](../../releases/tag/light-v1.0)
+
+## 高精細版 Full-detail versions
+
 | 角色 Character | 預覽 Preview | 下載 Download |
 |---|---|---|
 | [不修邊幅的工程師 Unkempt engineer](characters/engineer/) | <img src="characters/engineer/preview.jpg" width="420"> | [engineer-v1.0](../../releases/tag/engineer-v1.0) |
