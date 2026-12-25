@@ -2,8 +2,8 @@
 
 ![all](all.jpg)
 
-給 3D 場景用的 8 個人物、15 套造型，GLB 格式，每套都有三種精細度和同樣的 16 種動作。
-Eight people in fifteen looks for 3D scenes, as GLB. The student has six outfits and the engineer three, so those share a face. Each look has three levels of detail and the same 16 motions.
+給 3D 場景用的 10 個人物、17 套造型，GLB 格式，每套都有三種精細度和同樣的 16 種動作。
+Ten people in seventeen looks for 3D scenes, as GLB. The student has six outfits and the engineer three, so those share a face. Each look has three levels of detail and the same 16 motions.
 
 **下載 Download:** [light-v1.0](../../../releases/tag/light-v1.0)。每套造型一個 zip One zip per look.
 
@@ -21,6 +21,8 @@ Eight people in fifteen looks for 3D scenes, as GLB. The student has six outfits
 | `rider` | 外送員 Delivery rider |
 | `uncle` | 上班族大叔 Middle-aged office worker |
 | `pupil` | 穿運動校服的國中生 Junior high school student in a school tracksuit |
+| `clerk` | 長髮上班族 Office worker with long hair |
+| `lanky` | 戴眼鏡的瘦高大學生（成年） Tall, slim university student with glasses (adult) |
 
 全部都是虛構人物。All characters are fictional.
 
@@ -28,9 +30,9 @@ Eight people in fifteen looks for 3D scenes, as GLB. The student has six outfits
 
 | 檔案 File | 三角形 Triangles | 大小 Size | 建議距離 Use from |
 |---|---|---|---|
-| `NAME_lod0.glb` | 92k–186k | 14–20 MB | 近看 close up |
-| `NAME_lod1.glb` | 24k–38k | 4–5 MB | 約 5 公尺 about 5 m |
-| `NAME_lod2.glb` | 10k–11k | 2.0–2.3 MB | 約 14 公尺 about 14 m |
+| `NAME_lod0.glb` | 92k–186k | 14–21 MB | 近看 close up |
+| `NAME_lod1.glb` | 24k–39k | 4–5 MB | 約 5 公尺 about 5 m |
+| `NAME_lod2.glb` | 10k–12k | 2.0–2.3 MB | 約 14 公尺 about 14 m |
 
 同一套骨架（55 根主要骨頭；裙子和圍裙另有輔助骨頭）。`lod2` 靠近看時嘴部會破碎，請只用在遠處。
 All share one skeleton (55 main bones; skirts and the apron add helper bones). `lod2` breaks up around the mouth when seen close, so keep it for the distance.
@@ -53,6 +55,8 @@ Motions stay on the spot. Move the character at these speeds to keep the feet pl
 | rider | 1.09 | 2.4 | 0.43 |
 | uncle | 0.66 | 1.6 | 0.36 |
 | pupil | 0.80 | 2.3 | 0.30 |
+| clerk | 0.84 | 1.9 | 0.33 |
+| lanky | 0.98 | 2.3 | 0.49 |
 
 ## 表情 Face shapes
 
@@ -64,7 +68,7 @@ Motions stay on the spot. Move the character at these speeds to keep the feet pl
 - **Godot:** 動作匯入後預設不循環，要自己設定。頭髮材質設成 `TRANSPARENCY_ALPHA_DEPTH_PRE_PASS`，邊緣會比較柔和。
   Imported motions do not loop until you set them to. Set the hair material to `TRANSPARENCY_ALPHA_DEPTH_PRE_PASS` for softer edges.
 - 被衣服蓋住的皮膚已經移除，衣服不能脫下或更換。 Skin hidden by clothes has been removed, so clothes cannot be taken off or swapped.
-- 已知小問題 Known flaws: 坐下和起身時，手會稍微陷進裙子；`lod1`、`lod2` 坐著時裙子會露出一點腿；大叔轉頭時領口旁會露出一點皮膚。 Hands sink slightly into skirts while sitting down and standing up; in `lod1` and `lod2` a little leg shows through seated skirts; a little skin shows beside the uncle's collar when his head turns.
+- 已知小問題 Known flaws: 坐下和起身時，手會稍微陷進裙子；`lod1`、`lod2` 坐著時裙子會露出一點腿；大叔轉頭時領口旁會露出一點皮膚；長髮上班族坐下途中膝蓋會短暫穿出裙子。 Hands sink slightly into skirts while sitting down and standing up; in `lod1` and `lod2` a little leg shows through seated skirts; a little skin shows beside the uncle's collar when his head turns; the long-haired office worker's knee briefly shows through the skirt while sitting down.
 
 ## 來源與授權 Sources and licences
 
