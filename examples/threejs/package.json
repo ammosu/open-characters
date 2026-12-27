@@ -1,0 +1,13 @@
+{
+  "name":"open-characters-light-example",
+  "private":true,
+  "type":"module",
+  "engines":{"node":">=20"},
+  "scripts":{
+    "start":"node tools/serve.js",
+    "test":"node --test test/*.test.js",
+    "check":"node tools/check.js",
+    "assets":"node tools/assets.js"
+  },
+  "dependencies":{"three":"0.180.0","fflate":"0.8.2"}
+}

@@ -1,0 +1,70 @@
+{
+  "boss": [
+    21027066,
+    "a8663b5daa1398d7681afd7873aec7f00fe1d79abd2ba9adbfa6487aa62bb514"
+  ],
+  "clerk": [
+    14719477,
+    "61be3ed9395b59e654e47d56fca7ee7256e803e0c5dcd956995eb7c07b864fbd"
+  ],
+  "engineer-mhoodie": [
+    21402878,
+    "de2fd5d2f92903929f5d8d4f724e2a9452011fb7a2f7c1608b67cf4e1623245b"
+  ],
+  "engineer-oxford": [
+    19822244,
+    "07cbe59f5e11f8b69ab3f6c8e8b45c3933d2a5c1309641326d1ef01a0072620f"
+  ],
+  "engineer-tee": [
+    19327166,
+    "41f882b9539102f32d286ed1f67989043d9c65ddf418ea540e5d857f3213e84f"
+  ],
+  "granny": [
+    23972902,
+    "92b0c5f0091d10342c7e17ab2cb12ce61c73de8a6cbaa5effaaa458cf3322642"
+  ],
+  "lanky": [
+    12854899,
+    "08ea72666f78142ab874fe3c60d8c003bb094385b736da7e23b098b803bbdf93"
+  ],
+  "pupil": [
+    27338556,
+    "7eee1502b8a19834f2a25d6b201212b18736218f5d8eef3108b48f6b3f03254b"
+  ],
+  "rider": [
+    20395100,
+    "e0a9050c5e9fe06c75658c74efc258f16e433452727da10691216df023a1728c"
+  ],
+  "runner": [
+    23555766,
+    "189be6e9c670c448d56bc04e366c02de58193ecdee69d3440725507e10b23658"
+  ],
+  "student-crew": [
+    21044730,
+    "a4f04e1956359a02adde67b6e6f5a006f8bde088e95379289673edcd4adce3bf"
+  ],
+  "student-dress": [
+    19573312,
+    "1edae64bfc45a1cbe4f05e4bdd007ab434ba2df326d9e17a74449ff1b4e25dbf"
+  ],
+  "student-hoodie": [
+    19924362,
+    "d85f5c4b8ec1bd4c0505d72255e21d093c4ce8759994aaf33180b0bc1dc3e3c4"
+  ],
+  "student-knit": [
+    19944910,
+    "1ed4d5f170c0721ecd5d2599ae75af797011c446544da1c82e282ae272dcfff1"
+  ],
+  "student-pleat": [
+    21452300,
+    "99b6f7e68720409809afd38cee4442c63dc8c4c836bd00f10fc07913c6894538"
+  ],
+  "student-vest": [
+    20027906,
+    "c51dccf7abd5fc36831d0ef829b9da34143045ba55f33eabe0fe2d141ac3a895"
+  ],
+  "uncle": [
+    22070364,
+    "a3e9164dab97ee5229a80ff102d3bc113544d8b74f4a1b76361384de7c03596d"
+  ]
+}
