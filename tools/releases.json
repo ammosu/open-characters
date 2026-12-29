@@ -1,0 +1,102 @@
+{
+  "boss.zip": {
+    "sha256": "a8663b5daa1398d7681afd7873aec7f00fe1d79abd2ba9adbfa6487aa62bb514",
+    "url": "https://github.com/ammosu/open-characters/releases/download/light-v1.0/boss.zip"
+  },
+  "clerk.zip": {
+    "sha256": "61be3ed9395b59e654e47d56fca7ee7256e803e0c5dcd956995eb7c07b864fbd",
+    "url": "https://github.com/ammosu/open-characters/releases/download/light-v1.0/clerk.zip"
+  },
+  "engineer-greet.glb": {
+    "sha256": "8ecff366adca1fea9318d726d909a6b9a4f20d05d21f03009b853bdc8f7ad8db",
+    "url": "https://github.com/ammosu/open-characters/releases/download/engineer-v1.0/engineer-greet.glb"
+  },
+  "engineer-mhoodie.zip": {
+    "sha256": "de2fd5d2f92903929f5d8d4f724e2a9452011fb7a2f7c1608b67cf4e1623245b",
+    "url": "https://github.com/ammosu/open-characters/releases/download/light-v1.0/engineer-mhoodie.zip"
+  },
+  "engineer-oxford.zip": {
+    "sha256": "07cbe59f5e11f8b69ab3f6c8e8b45c3933d2a5c1309641326d1ef01a0072620f",
+    "url": "https://github.com/ammosu/open-characters/releases/download/light-v1.0/engineer-oxford.zip"
+  },
+  "engineer-tee.zip": {
+    "sha256": "41f882b9539102f32d286ed1f67989043d9c65ddf418ea540e5d857f3213e84f",
+    "url": "https://github.com/ammosu/open-characters/releases/download/light-v1.0/engineer-tee.zip"
+  },
+  "engineer-toss.glb": {
+    "sha256": "75a2c7d580ba0080c03a4c5b670116b5a3d1daffe6fc191ec250e2f6ae666b63",
+    "url": "https://github.com/ammosu/open-characters/releases/download/engineer-v1.0/engineer-toss.glb"
+  },
+  "engineer-walk.glb": {
+    "sha256": "4cb764cf4fd44c59340904fed8253f435f31b4570cd742b8ada26dec0facf467",
+    "url": "https://github.com/ammosu/open-characters/releases/download/engineer-v1.0/engineer-walk.glb"
+  },
+  "engineer.glb": {
+    "sha256": "617651810fdd1995d4e38e36ed2e36162ec1cdeaf5bb0240f9c3af38f62d9207",
+    "url": "https://github.com/ammosu/open-characters/releases/download/engineer-v1.0/engineer.glb"
+  },
+  "granny.zip": {
+    "sha256": "92b0c5f0091d10342c7e17ab2cb12ce61c73de8a6cbaa5effaaa458cf3322642",
+    "url": "https://github.com/ammosu/open-characters/releases/download/light-v1.0/granny.zip"
+  },
+  "lanky.zip": {
+    "sha256": "08ea72666f78142ab874fe3c60d8c003bb094385b736da7e23b098b803bbdf93",
+    "url": "https://github.com/ammosu/open-characters/releases/download/light-v1.0/lanky.zip"
+  },
+  "pupil.zip": {
+    "sha256": "7eee1502b8a19834f2a25d6b201212b18736218f5d8eef3108b48f6b3f03254b",
+    "url": "https://github.com/ammosu/open-characters/releases/download/light-v1.0/pupil.zip"
+  },
+  "rider.zip": {
+    "sha256": "e0a9050c5e9fe06c75658c74efc258f16e433452727da10691216df023a1728c",
+    "url": "https://github.com/ammosu/open-characters/releases/download/light-v1.0/rider.zip"
+  },
+  "runner.zip": {
+    "sha256": "189be6e9c670c448d56bc04e366c02de58193ecdee69d3440725507e10b23658",
+    "url": "https://github.com/ammosu/open-characters/releases/download/light-v1.0/runner.zip"
+  },
+  "student-crew.zip": {
+    "sha256": "a4f04e1956359a02adde67b6e6f5a006f8bde088e95379289673edcd4adce3bf",
+    "url": "https://github.com/ammosu/open-characters/releases/download/light-v1.0/student-crew.zip"
+  },
+  "student-dress.zip": {
+    "sha256": "1edae64bfc45a1cbe4f05e4bdd007ab434ba2df326d9e17a74449ff1b4e25dbf",
+    "url": "https://github.com/ammosu/open-characters/releases/download/light-v1.0/student-dress.zip"
+  },
+  "student-greet.glb": {
+    "sha256": "84bb2342ae8236013b904edac03c1ea9e8cdbc29be42d657561814c3f29ff222",
+    "url": "https://github.com/ammosu/open-characters/releases/download/student-v1.0/student-greet.glb"
+  },
+  "student-hoodie.zip": {
+    "sha256": "d85f5c4b8ec1bd4c0505d72255e21d093c4ce8759994aaf33180b0bc1dc3e3c4",
+    "url": "https://github.com/ammosu/open-characters/releases/download/light-v1.0/student-hoodie.zip"
+  },
+  "student-knit.zip": {
+    "sha256": "1ed4d5f170c0721ecd5d2599ae75af797011c446544da1c82e282ae272dcfff1",
+    "url": "https://github.com/ammosu/open-characters/releases/download/light-v1.0/student-knit.zip"
+  },
+  "student-pleat.zip": {
+    "sha256": "99b6f7e68720409809afd38cee4442c63dc8c4c836bd00f10fc07913c6894538",
+    "url": "https://github.com/ammosu/open-characters/releases/download/light-v1.0/student-pleat.zip"
+  },
+  "student-toss.glb": {
+    "sha256": "0c9523ed432bf43b8bb401e68a8c16f5519f7813e172ef8b19a8b3bb657d7126",
+    "url": "https://github.com/ammosu/open-characters/releases/download/student-v1.0/student-toss.glb"
+  },
+  "student-vest.zip": {
+    "sha256": "c51dccf7abd5fc36831d0ef829b9da34143045ba55f33eabe0fe2d141ac3a895",
+    "url": "https://github.com/ammosu/open-characters/releases/download/light-v1.0/student-vest.zip"
+  },
+  "student-walk.glb": {
+    "sha256": "3704cdd9d6f5c42db974699d3ad31e39fe9b044b22f0aa4ed35719a155cd341d",
+    "url": "https://github.com/ammosu/open-characters/releases/download/student-v1.0/student-walk.glb"
+  },
+  "student.glb": {
+    "sha256": "e495bf7d1a27454512f66d78660e76b22601b3520b246830287150661e3da6a7",
+    "url": "https://github.com/ammosu/open-characters/releases/download/student-v1.0/student.glb"
+  },
+  "uncle.zip": {
+    "sha256": "a3e9164dab97ee5229a80ff102d3bc113544d8b74f4a1b76361384de7c03596d",
+    "url": "https://github.com/ammosu/open-characters/releases/download/light-v1.0/uncle.zip"
+  }
+}
