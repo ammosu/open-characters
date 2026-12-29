@@ -131,3 +131,24 @@ node tools/check.js --all > measured.csv
 - Walk 改自 Ian Mason 的 [The 100STYLE Dataset](https://zenodo.org/records/8127870)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。上游裁成一個循環，配合角色調整步伐與姿勢。範例未更改 GLB。
 - Wave 改自 Kevin Ngo 的 [Handcraft](https://github.com/kevintngo/handcraft)，MIT。CREDITS.txt 內含完整版權及許可聲明。依上游說明，從資產中實際移除這兩個動作後才可免除這兩項標示。
 - three.js、fflate 各依其 MIT 許可，安裝後可查閱 node_modules/three/LICENSE 及 node_modules/fflate/LICENSE。上述資產授權與工具依賴分開處理。
+
+## 地形與動作混合 Terrain and transitions
+
+在本目錄啟動伺服器後，可用 `/?terrain=up&looks=clerk,student-pleat`、`/?terrain=down&looks=student-dress` 或 `/?terrain=slope&looks=engineer-oxford`。樓梯依直線行走的步距設定，建議用 Walk 檢視。切換動作時會從當下的混合權重繼續過渡。每個角色都會保存自己的姿勢，避免影響其他共用模型的角色。
+
+The terrain demo assumes world Y up, metres and movement along +Z. Set `actor.heightAt(x,z)` to return floor height. For discrete steps, provide `actor.stairsAt(x,z)` as in `src/demo.js`. It supplies the continuous body height, signed rise, weight, right-foot phase in [0,1) and the current and next support centre for each foot. Heights are world coordinates. Distances are relative to the actor along the travel direction. Transition and leg corrections run after animation sampling. This is a bone-based clothing approximation. It cannot resolve all fabric self-intersections.
+
+驗證與遊戲相同的修正版時，先在專案根目錄依 tools/README.md 重建 light 模型。範例的 npm run assets 會取回上游版本。要測修正版，可在本目錄執行以下 PowerShell 指令，將衍生模型放到本機的 models 目錄。這會替換同名檔案。
+
+~~~powershell
+Get-ChildItem ../../build/repaired/light/*.glb | ForEach-Object {
+    $name = $_.BaseName.Split('_')[0]
+    New-Item -ItemType Directory -Force "models/$name" | Out-Null
+    Copy-Item $_.FullName "models/$name"
+}
+$env:MATRICES = '1'
+node tools/terrain.js
+python ../../tools/terrain_check.py
+~~~
+
+Each model gets 80 uphill, 80 downhill and 80 sloped Walk/Run samples. The JS output gives peak nearest-sole error, root height change per sample and support-foot error on stairs in mm. The slope test permits flight and rejects penetration over 1 mm. The Python step checks triangles from these same matrices and writes build/terrain/contacts.csv. It excludes GPU wind, coplanar contacts and arbitrary transitions. For macOS or Linux use `MATRICES=1 node tools/terrain.js` followed by the same Python command.

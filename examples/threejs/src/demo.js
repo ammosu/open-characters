@@ -14,16 +14,48 @@ scene.add(key)
 const grid = new T.GridHelper(70,70,0x94b4ab,0xbdd1ca)
 grid.position.y=-0.005
 scene.add(grid)
+const terrain=new URLSearchParams(location.search).get('terrain')
+const run=10.03/30,rise=4.97/30*(terrain==='down'?-1:1)
+const flight=terrain==='up'||terrain==='down',slope=terrain==='slope'
+const heightAt=(_,z)=>flight?rise*Math.floor(z/run+.5):slope ? .2*z : 0
+function stairsAt(x,z){
+  const phase=((.275+z/run*.5)%1+1)%1
+  const step={amount:1,phase,rise,base:rise*z/run}
+  for(const [key,u] of [['right',phase],['left',(phase+.5)%1]]){
+    const z0=(.275-u)*2*run,y0=heightAt(x,z+z0)
+    step[key]={z0,z1:z0+2*run,y0,y1:y0+2*rise}
+  }
+  return step
+}
+if(flight||slope){
+  grid.visible=false
+  const material=new T.MeshStandardMaterial({color:0xb0bfbd})
+  if(flight){
+    const tread=new T.BoxGeometry(5,1.8,run)
+    for(let i=-7;i<=7;i++){
+      const box=new T.Mesh(tread,material)
+      box.position.set(0,i*rise-.9,i*run)
+      scene.add(box)
+    }
+  }else{
+    const ramp=new T.Mesh(new T.PlaneGeometry(7,6),material)
+    ramp.rotation.x=-Math.PI/2-Math.atan(.2)
+    scene.add(ramp)
+  }
+}
 const pool = new CharacterPool()
 const names = new URLSearchParams(location.search).get('looks')?.split(',').slice(0,4)
   || ['runner','runner','granny','student-dress']
 const cast = names.map((name,i)=>{
-  const actor = new Character(pool,name,i===1?'Wave':'Idle')
+  const actor = new Character(pool,name,flight||slope?'Walk':i===1?'Wave':'Idle')
+  actor.heightAt=heightAt
+  if(flight)actor.stairsAt=stairsAt
   actor.root.position.x=(i-(names.length-1)/2)*1.16
   scene.add(actor.root)
   const shadow = new T.Mesh(new T.CircleGeometry(0.34,40),new T.MeshBasicMaterial({color:0x214737,transparent:true,opacity:0.15}))
   shadow.rotation.x=-Math.PI/2
   shadow.scale.y=0.7
+  shadow.visible=!flight&&!slope
   actor.root.add(shadow)
   const ui = $('#control').content.firstElementChild.cloneNode(true)
   $('#cast').append(ui)
@@ -47,10 +79,13 @@ function resize(){
   const d=Number($('#zoom').value)
   $('#meters').textContent=d.toFixed(1)+' m'
   renderer.setSize(w,h,false)
-  camera.position.set(0,1.22,d)
+  if(flight||slope){
+    const angle=terrain==='down' ? .92 : 2.24
+    camera.position.set(Math.sin(angle)*d,1.22+.24*d,Math.cos(angle)*d)
+  }else camera.position.set(0,1.22,d)
   camera.lookAt(0,0.88,0)
   camera.aspect=w/h
-  camera.fov=T.MathUtils.radToDeg(2*Math.atan(Math.max(2.6,d*0.32,(names.length*1.16+0.8)/camera.aspect)/(2*d)))
+  camera.fov=T.MathUtils.radToDeg(2*Math.atan(Math.max(flight||slope ? 4.1 : 2.6,d*0.32,(names.length*1.16+0.8)/camera.aspect)/(2*d)))
   camera.updateProjectionMatrix()
   scene.fog.near=d+1
   scene.fog.far=d+17
@@ -64,9 +99,9 @@ renderer.setAnimationLoop(now=>{
   const dt=paused?0:Math.min(0.1,Math.max(0,(now-then)/1000))
   then=now
   for (const {actor} of cast) {
-    actor.update(dt)
-    const end=Math.min(1.6,0.15*camera.position.z)
+    const end=Math.min(1.6,0.15*Math.hypot(camera.position.x,camera.position.z))
     if (actor.root.position.z>end) actor.root.position.z=-end
+    actor.update(dt)
     actor.follow(camera.position)
   }
   renderer.render(scene,camera)

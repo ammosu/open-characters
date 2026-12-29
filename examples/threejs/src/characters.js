@@ -1,3 +1,5 @@
+import './surface.js'
+import * as THREE from 'three'
 import { Group, Vector3, AnimationMixer, LoopOnce, LoopRepeat } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { clone } from 'three/addons/utils/SkeletonUtils.js'
@@ -78,19 +80,29 @@ export class CharacterPool {
 function start(view,name,phase) {
   const clip = view.clips.get(name)
   if (!clip || !(clip.duration>0)) throw Error('找不到有效動作 '+name)
-  view.mixer.stopAllAction()
+  view.surface?.restore()
+  const old=view.action
+  if(!view.surface)view.mixer.stopAllAction()
   const repeat = loops.includes(name)
-  const action = view.mixer.clipAction(clip).reset()
+  const action=view.mixer.clipAction(clip)
+  if(view.surface)globalThis.OCSurface.transition(view,action,.22)
+  if(view.surface&&old&&old!==action&&['Walk','Run'].includes(name)&&['Walk','Run'].includes(old.getClip().name)){
+    phase=(1+old.time/old.getClip().duration+(name==='Run' ? .39 : -.39))%1
+  }
+  action.reset()
   action.setLoop(repeat ? LoopRepeat : LoopOnce,repeat ? Infinity : 1)
   action.clampWhenFinished = !repeat
   action.time = phase * clip.duration
   view.action = action.play()
+  view.advanceFade?.(0)
   view.mixer.update(0)
 }
 function retire(view) {
   if (!view) return
   view.model.removeFromParent()
-  view.mixer.stopAllAction()
+  view.surface?.restore()
+  const old=view.action
+  if(!view.surface)view.mixer.stopAllAction()
   view.mixer.uncacheRoot(view.model)
   disposeSkeletons(view.model)
   view.release()
@@ -149,6 +161,7 @@ export class Character {
       candidate = {model,mixer:new AnimationMixer(model),release:lease.release,
         clips:new Map(lease.source.animations.map(c=>[c.name,c]))}
       // Sample on completion: the old view may have advanced or changed motion.
+      candidate.surface=globalThis.OCSurface(THREE,model,lease.source.parser?.json?.asset?.extras?.soleVertices)
       start(candidate,this.motion,this.phase)
       const previous = this.view
       this.root.add(model)
@@ -167,8 +180,24 @@ export class Character {
   update(seconds) {
     if (!this.view || this.disposed) return
     if (!(seconds>=0 && Number.isFinite(seconds))) throw RangeError('seconds')
-    this.view.mixer.update(seconds)
+    this.view.surface?.restore()
     this.root.translateZ(this.speed * seconds)
+    const point=this.root.getWorldPosition(this.point)
+    const step=this.stairsAt?.(point.x,point.z)
+    if(step&&this.motion==='Walk'){
+      this.view.action.timeScale=0
+      this.view.action.time=((step.phase+.98)%1)*this.view.action.getClip().duration
+    }else this.view.action.timeScale=1
+    this.view.advanceFade?.(seconds)
+    this.view.mixer.update(seconds)
+    if(this.heightAt&&this.view.surface){
+      const p=this.root.getWorldPosition(this.point)
+      const floor=step?.base??this.heightAt(p.x,p.z)
+      if(Number.isFinite(floor)){
+        this.root.position.y=this.root.parent?this.root.parent.worldToLocal(p.setY(floor)).y:floor
+        this.view.surface.apply(this.heightAt,seconds,this.motion,1-this.view.action.getEffectiveWeight(),step)
+      }
+    }
     if (!loops.includes(this.motion) && this.view.action.paused)
       this.play(this.motion==='SitDown' ? 'Sit' : 'Idle')
   }
